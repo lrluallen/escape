@@ -32,10 +32,7 @@ public class CountdownTimer : MonoBehaviour
         endScreenImageCanvasGroup.alpha = 0; // Don't show fail screen right away
         endScreenImageCanvasGroup.interactable = false;
         endScreenImageCanvasGroup.blocksRaycasts = false; // Won't block UI buttons
-        gmScr = gameObject.GetComponent<ItemHandler>().GetManager();
         currentSeconds = startingSeconds;
-
-
     }
 
     // Update is called once per frame
@@ -93,17 +90,18 @@ public class CountdownTimer : MonoBehaviour
         endScreenImageCanvasGroup.alpha = timer / fadeDuration;
         if (timer > fadeDuration + displayImageDuration)
         {
-            gmScr.ClearProgress(); // Reset progress
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name); // Reload this level
+            GameManager.Instance.ClearProgress();
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
         return play;
     }
 
     public void UpdateScores()
     {
-        //Debug.Log("updating score");
-        gmScr.speeds[gmScr.currentLevel] = Mathf.Min((int)speedTime, gmScr.speeds[gmScr.currentLevel]);
-        gmScr.currentLevel = (gmScr.currentLevel + 1) % gmScr.levelCount;
+        GameManager.Instance.speeds[GameManager.Instance.currentLevel] = 
+            Mathf.Min((int)speedTime, GameManager.Instance.speeds[GameManager.Instance.currentLevel]);
+        GameManager.Instance.currentLevel = 
+            (GameManager.Instance.currentLevel + 1) % GameManager.Instance.levelCount;
     }
 
     public void FoundMask()

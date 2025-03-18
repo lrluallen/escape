@@ -6,72 +6,61 @@ using UnityEngine.UI;
 
 public class PauseMenu : MonoBehaviour
 {
-    public static bool GameIsPaused = false;
     public GameObject pauseMenuUI;
     public Text sensitivityText;
     public int increment = 5;
-
-    GameObject playerObj;
-    GameManager gmScr;
-    MouseLook mouse;
+    private bool isMenuActive = false;
 
     private void Start()
     {
-        playerObj = GameObject.FindGameObjectWithTag("Player");
-        gmScr = playerObj.GetComponent<ItemHandler>().GetManager();
-        mouse = playerObj.transform.GetChild(1).GetComponent<MouseLook>();
-        sensitivityText.text = "Mouse Sensitivity: " + gmScr.sensitivity.ToString();
+        sensitivityText.text = "Mouse Sensitivity: " + GameManager.Instance.sensitivity.ToString();
+        pauseMenuUI.SetActive(false);
+        isMenuActive = false;
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.P) || Input.GetKeyDown(KeyCode.Escape))
+        if (Input.GetKeyDown(KeyCode.P))
         {
-            if (GameIsPaused) // game is paused, so call resume
+            if (isMenuActive)
             {
-                Resume();
+                ResumeGame();
             }
-            else // Game is not paused yet, so call pause
+            else
             {
-                Pause();
+                PauseGame();
             }
         }
-
-
     }
 
     public void ReduceSensitivity()
     {
-        if(gmScr.sensitivity > 0)
+        if(GameManager.Instance.sensitivity > 0)
         {
-            gmScr.sensitivity -= increment;
-            sensitivityText.text = "Mouse Sensitivity: " + gmScr.sensitivity.ToString();
+            GameManager.Instance.sensitivity -= increment;
+            sensitivityText.text = "Mouse Sensitivity: " + GameManager.Instance.sensitivity.ToString();
         }
     }
 
     public void AddSensitivity()
     {
-        gmScr.sensitivity += increment;
-        sensitivityText.text = "Mouse Sensitivity: " + gmScr.sensitivity.ToString();
+        GameManager.Instance.sensitivity += increment;
+        sensitivityText.text = "Mouse Sensitivity: " + GameManager.Instance.sensitivity.ToString();
     }
 
-    public void Resume()
+    public void ResumeGame()
     {
-        if (mouse.moveState)
-            Cursor.lockState = CursorLockMode.Locked;
-        pauseMenuUI.SetActive(false);// take away oause menu
-        Time.timeScale = 1f; // resume game time
-        GameIsPaused = false; // take away pause menu UI
-
-    }
-
-    public void Pause()
-    {
-        Cursor.lockState = CursorLockMode.None;
-        pauseMenuUI.SetActive(true);// show pause menu
-        Time.timeScale = 0f; // freeze gametime
-        GameIsPaused = true; // show game is paused
+        isMenuActive = false;
+        pauseMenuUI.SetActive(false);
+        
+        // Lock cursor when resuming
+        var player = GameObject.FindGameObjectWithTag("Player");
+        var fpsController = player.GetComponent<UnityStandardAssets.Characters.FirstPerson.FirstPersonController>();
+        if (fpsController != null)
+        {
+            fpsController.SetMouseLock(true);
+        }
     }
 
     public void QuitGame()
@@ -80,4 +69,23 @@ public class PauseMenu : MonoBehaviour
         Application.Quit();
     }
 
+    public void PauseGame()
+    {
+        isMenuActive = true;
+        Time.timeScale = 0f;
+        pauseMenuUI.SetActive(true);
+        
+        // Unlock cursor when pausing
+        var player = GameObject.FindGameObjectWithTag("Player");
+        var fpsController = player.GetComponent<UnityStandardAssets.Characters.FirstPerson.FirstPersonController>();
+        if (fpsController != null)
+        {
+            fpsController.SetMouseLock(false);
+        }
+    }
+
+    public bool IsMenuActive()
+    {
+        return isMenuActive;
+    }
 }

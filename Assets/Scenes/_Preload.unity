@@ -150,6 +150,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1376a2d165a9ded4280eb17866c185b4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  sensitivity: 100
   speeds: 580200002c010000d2000000
   currentLevel: 0
   levelCount: 3

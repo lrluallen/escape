@@ -13,6 +13,13 @@ public class GameEndingPortal : MonoBehaviour
     float timer;
     public float displayImageDuration = 1f;
 
+    void Start()
+    {
+        // Hide and lock cursor at start
+        Cursor.visible = false;
+        Cursor.lockState = CursorLockMode.Locked;
+    }
+
     void OnTriggerEnter(Collider other)
     {
         if (other.gameObject == player)
@@ -40,8 +47,10 @@ public class GameEndingPortal : MonoBehaviour
         caveExitBackgroundImageCanvasGroup.alpha = timer / fadeDuration;
         if (timer > fadeDuration + displayImageDuration)
         {
+            // Show cursor before loading next scene
+            Cursor.visible = true;
+            Cursor.lockState = CursorLockMode.None;
             SceneManager.LoadScene("CampScene");
-
         }
 
 

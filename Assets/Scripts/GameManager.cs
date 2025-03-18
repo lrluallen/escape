@@ -6,13 +6,25 @@ using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
-    /*
-    public float fadeDuration = 1f;
-    public CanvasGroup flewTheCoopSuccessImage;
-    public float displayImageDuration = 1f;
-    float timerThing;
-    public CountdownTimer timer;
-    */
+    public static GameManager Instance { get; private set; }
+
+    private void Awake()
+    {
+        // Singleton pattern setup
+        if (Instance == null)
+        {
+            Instance = this;
+            DontDestroyOnLoad(gameObject);
+            
+            // Initialize game state
+            unlocked.Add(0);
+            UnityEngine.SceneManagement.SceneManager.LoadScene(1);
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+    }
 
     // Mouse sensitivity
     public int sensitivity = 100;
@@ -50,13 +62,6 @@ public class GameManager : MonoBehaviour
     // Build area player is in
     public Build builder;
 
-    private void Awake()
-    {
-        // First entry is always unlocked, the rest start locked
-        unlocked.Add(0);
-        UnityEngine.SceneManagement.SceneManager.LoadScene(1);
-    }
-
     // Call at start of each level to update restart point
     public void UpdateState()
     {
@@ -76,11 +81,4 @@ public class GameManager : MonoBehaviour
             journal = jState;
         currIndex = 0;
     }
-
-    /*
-    public void FoundJournal()
-    {
-        
-    }
-    */
 }

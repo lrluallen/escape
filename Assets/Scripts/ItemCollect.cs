@@ -23,32 +23,27 @@ public class ItemCollect : MonoBehaviour
     {
         if (other.tag == "Player")
         {
-            // Pick up object
             if(disableOnCollect)
                 gameObject.SetActive(false);
-            // Get gameManager script from player
-            gmscr = other.GetComponent<ItemHandler>().GetManager();
-            // Process the item
+            // Process the item directly using singleton
             other.GetComponent<ItemHandler>().processItem(Identity, this);
             if(pickUp)
                 soundSource.PlayOneShot(pickUp, 1);
-            
         }
     }
 
     public void UseItem()
     {
-        // Check if player is in build area
-        if (gmscr.isin)
+        // Check if player is in build area using singleton
+        if (GameManager.Instance.isin)
         {
-            //Debug.Log("Using item: " + Identity);
-            if (!gmscr.builder.RemoveItem(this) && useWrong) // Remove item from build recipe
-                soundSource.PlayOneShot(useWrong, 1); // incorrect use sound
+            if (!GameManager.Instance.builder.RemoveItem(this) && useWrong)
+                soundSource.PlayOneShot(useWrong, 1);
         }
         else
         {
             if(useWrong)
-                soundSource.PlayOneShot(useWrong, 1); // incorrect use sound
+                soundSource.PlayOneShot(useWrong, 1);
         }
     }
 }

@@ -41,6 +41,18 @@ public class InventorySlot : MonoBehaviour
 
     public void OnRemoveButton()
     {
+        // Get reference to the canvas controller to properly close the inventory
+        var canvasController = GetComponentInParent<canvasControl>();
+        if (canvasController != null)
+        {
+            // Find the CanvasGroup this slot belongs to
+            var inventoryGroup = GetComponentInParent<CanvasGroup>();
+            if (inventoryGroup != null)
+            {
+                // Use the proper toggle handler to close the inventory
+                canvasController.ToggleHandler(inventoryGroup);
+            }
+        }
         ClearSlot();
     }
 

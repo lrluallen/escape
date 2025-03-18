@@ -13,6 +13,13 @@ public class GameEndingOcean : MonoBehaviour
     float timer;
     public float displayImageDuration = 1f;
 
+    void Start()
+    {
+        // Hide and lock cursor at start
+        Cursor.visible = false;
+        Cursor.lockState = CursorLockMode.Locked;
+    }
+
     void OnTriggerEnter(Collider other)
     {
         if (other.gameObject == player)
@@ -38,7 +45,12 @@ public class GameEndingOcean : MonoBehaviour
     {
         timer += Time.deltaTime;
         caveExitBackgroundImageCanvasGroup.alpha = timer / fadeDuration;
-        SceneManager.LoadScene("StartScene");
-
+        if (timer > fadeDuration + displayImageDuration)
+        {
+            // Show cursor before loading start scene
+            Cursor.visible = true;
+            Cursor.lockState = CursorLockMode.None;
+            SceneManager.LoadScene("StartScene");
+        }
     }
 }

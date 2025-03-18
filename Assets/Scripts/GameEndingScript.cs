@@ -26,6 +26,13 @@ public class GameEndingScript : MonoBehaviour
         BackgroundImageCanvasGroup.interactable = false;
     }
 
+    void Start()
+    {
+        // Hide and lock cursor at start
+        Cursor.visible = false;
+        Cursor.lockState = CursorLockMode.Locked;
+    }
+
     void OnTriggerEnter(Collider other)
     {
         if (other.gameObject == player)
@@ -57,11 +64,13 @@ public class GameEndingScript : MonoBehaviour
         BackgroundImageCanvasGroup.alpha = timer / fadeDuration;
         if (timer > fadeDuration + displayImageDuration)
         {
+            // Show cursor before loading next scene
+            Cursor.visible = true;
+            Cursor.lockState = CursorLockMode.None;
+            
             if (finalLevel)
                 gmScr.ClearProgress(true); // Reset Journal
-            SceneManager.LoadScene(sceneToLoad); // Load next scene
-
+            SceneManager.LoadScene(sceneToLoad);
         }
-
     }
 }

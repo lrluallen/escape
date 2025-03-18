@@ -14,15 +14,9 @@ public class MouseLook : MonoBehaviour
     public Button iButton;
     public Button jButton;
 
-    GameObject initObj;
-    GameManager gmScr;
-
-
     // Start is called before the first frame update
     void Start()
     {
-        initObj = GameObject.FindGameObjectWithTag("Init");
-        gmScr = initObj.GetComponent<GameManager>();
         Cursor.lockState = CursorLockMode.Locked;
         moveState = true;
         press = true;
@@ -34,8 +28,8 @@ public class MouseLook : MonoBehaviour
         if (moveState)
         {
             // Mouse controls camera
-            float mouseX = Input.GetAxis("Mouse X") * gmScr.sensitivity * Time.deltaTime;
-            float mouseY = Input.GetAxis("Mouse Y") * gmScr.sensitivity * Time.deltaTime;
+            float mouseX = Input.GetAxis("Mouse X") * GameManager.Instance.sensitivity * Time.deltaTime;
+            float mouseY = Input.GetAxis("Mouse Y") * GameManager.Instance.sensitivity * Time.deltaTime;
             xRotation -= mouseY;
             xRotation = Mathf.Clamp(xRotation, -90f, 90f);
 
